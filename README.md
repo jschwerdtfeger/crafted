@@ -59,8 +59,27 @@ npm run preview    # serve the build locally
 
 ## Deploy
 
-`npm run build` emits a fully static site in `dist/` — host it anywhere
-(Vercel, Netlify, Cloudflare Pages, S3). Point crafted.cc at it and go.
+Live on GitHub Pages from the `gh-pages` branch:
+**https://jschwerdtfeger.github.io/crafted/**
+
+```bash
+npm run deploy     # build + force-push dist/ to gh-pages
+```
+
+(`.github/workflows/deploy.yml` exists locally for CI deploys, but the gh
+token needs the `workflow` scope to push it — `gh auth refresh -s workflow`,
+then drop the `.github/` line from .gitignore.)
+
+### Pointing crafted.cc at it
+
+At the registrar for crafted.cc:
+
+1. Apex `crafted.cc` → four A records:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+2. `www` → CNAME `jschwerdtfeger.github.io`
+
+Then set the custom domain on the repo (Settings → Pages → Custom domain →
+`crafted.cc`, with Enforce HTTPS once the cert issues).
 
 ## Notes
 
