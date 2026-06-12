@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted — Jeff Schwerdtfeger</title>
+  <meta name="description" content="Jeff Schwerdtfeger. Designer, maker, explorer. From the forest floor of the Santa Cruz Mountains to low Earth orbit — two decades of hardware, software, and AI at Apple, Poly, and HP." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://crafted.cc/" />
+  <meta property="og:title" content="Crafted — Jeff Schwerdtfeger" />
+  <meta property="og:description" content="A cinematic ascent through two decades of hardware, software, and AI. Apple. Poly. HP. Santa Cruz Mountains to low Earth orbit." />
+  <meta property="og:url" content="https://crafted.cc/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <noscript>
+    <style>
+      .preloader, #gl, .cursor { display: none !important; }
+      .mission { height: auto; padding-bottom: 20vh; }
+      .mission-pin { position: static; height: auto; }
+      .mission-statement .mw { opacity: 1; }
+      body { cursor: auto; }
+    </style>
+  </noscript>
+  <script type="module" crossorigin src="./assets/index-_oZrzNdt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CDY68y6T.css">
+</head>
+<body data-phase="understory">
+
+  <!-- ====== PRELOADER ====== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <p class="preloader-word">CRAFTED</p>
+      <div class="preloader-bar"><span class="preloader-bar-fill" id="preloader-fill"></span></div>
+      <p class="preloader-meta"><span id="preloader-pct">000</span></p>
+    </div>
+  </div>
+
+  <!-- ====== WEBGL BACKDROP ====== -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- ====== VIEWFINDER FRAME + HUD ====== -->
+  <div class="frame" aria-hidden="true">
+    <span class="frame-corner tl"></span><span class="frame-corner tr"></span>
+    <span class="frame-corner bl"></span><span class="frame-corner br"></span>
+  </div>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-item hud-alt">
+      <span class="hud-label">ALT</span>
+      <span class="hud-value" id="hud-alt">0.12 KM</span>
+      <span class="hud-phase" id="hud-phase">UNDERSTORY</span>
+    </div>
+    <div class="hud-item hud-clock">
+      <span class="hud-label">MET</span>
+      <span class="hud-value" id="hud-clock">T+00:00:00</span>
+    </div>
+  </div>
+
+  <!-- ====== ALTITUDE RAIL — drag to scrub, click a station to fly ====== -->
+  <nav class="rail" id="rail" aria-label="Altitude stations">
+    <div class="rail-track" id="rail-track">
+      <span class="rail-needle" id="rail-needle" aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <!-- ====== SYSTEM MAP ====== -->
+  <div class="map" id="map" role="dialog" aria-modal="true" aria-label="System map">
+    <div class="map-panel">
+      <header class="map-head">
+        <span class="mono">SYSTEM MAP — SELECT A STATION</span>
+        <button class="map-close mono" id="map-close" data-cursor>ESC</button>
+      </header>
+      <ol class="map-list" id="map-list"></ol>
+      <p class="map-foot mono">↑ / ↓ MOVE BETWEEN STATIONS — M TOGGLES THE MAP</p>
+    </div>
+  </div>
+
+  <!-- ====== NAV ====== -->
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="#top" data-cursor>CRAFTED<span class="nav-mark-star">✦</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work" data-cursor data-nav-link>Work</a>
+      <a href="#labs" data-cursor data-nav-link>Labs</a>
+      <a href="#route" data-cursor data-nav-link>Route</a>
+      <a href="#contact" data-cursor data-nav-link>Contact</a>
+      <a class="nav-ext" href="https://www.fieldnotes.cc" target="_blank" rel="noopener" data-cursor>fieldnotes.cc&nbsp;↗</a>
+      <button class="nav-map mono" id="map-toggle" data-cursor aria-haspopup="dialog" aria-expanded="false">Map</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ====== 00 / HERO — FOREST FLOOR ====== -->
+    <section class="hero plx" id="hero">
+      <p class="hero-eyebrow mono" data-reveal-fade>FIELD STATION — 37.04° N / 122.06° W — SANTA CRUZ MOUNTAINS</p>
+      <h1 class="hero-title">
+        <span class="line" data-reveal-words>Jeff</span>
+        <span class="line" data-reveal-words>Schwerdtfeger</span>
+      </h1>
+      <p class="hero-serif serif-accent" data-reveal-words>Designer. Maker. Explorer.</p>
+      <p class="hero-copy" data-reveal-fade>
+        Two decades building hardware, software, and AI — at Apple, Poly, and HP.
+        This is the scenic route through the work.
+      </p>
+      <div class="hero-cue" data-reveal-fade>
+        <span class="mono">SCROLL TO BEGIN ASCENT</span>
+        <span class="hero-cue-line"></span>
+      </div>
+    </section>
+
+    <!-- ====== MISSION / MANIFESTO ====== -->
+    <section class="mission" id="mission">
+      <div class="mission-pin plx">
+        <p class="section-tag mono" data-reveal-fade>MISSION BRIEF</p>
+        <p class="mission-statement" id="mission-statement">
+          I don't hand off Figma files. I write the spec, build the working prototype,
+          and put real software in front of the people who fund it. Three pitches to
+          HP exec leadership. Three funded.
+        </p>
+        <blockquote class="mission-quote serif-accent">
+          “A deck creates a conversation.<br />A working prototype creates a decision.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ====== 01 / GROUNDWORK — SELECTED WORK ====== -->
+    <section class="work" id="work">
+      <header class="section-head">
+        <p class="section-tag mono" data-reveal-fade>01 — GROUNDWORK</p>
+        <h2 class="section-title" data-reveal-words>Shipped at scale</h2>
+      </header>
+
+      <article class="project plx">
+        <span class="project-index" aria-hidden="true">01</span>
+        <div class="project-body" data-tilt>
+          <p class="project-meta mono">HP (POLY) · 2017 — PRESENT · DIRECTOR OF UX</p>
+          <h3 class="project-title" data-reveal-words>Poly Studio</h3>
+          <p class="project-copy" data-reveal-fade>
+            From a team of two to the second-largest application at HP outside of Print.
+            Spec'd in writing, pitched as a working prototype built in Claude Code, funded
+            by exec leadership — now managing headsets, cameras, rooms, and docks across
+            the enterprise, with AI meeting intelligence in public alpha.
+          </p>
+          <ul class="project-stats">
+            <li><span class="stat-num" data-count="7" data-suffix="M+">0</span><span class="stat-label mono">DEVICES ONBOARDED</span></li>
+            <li><span class="stat-num" data-count="15" data-suffix="">0</span><span class="stat-label mono">PERSON TEAM, BUILT FROM 2</span></li>
+            <li><span class="stat-num" data-count="3" data-suffix="/3">0</span><span class="stat-label mono">EXEC PITCHES FUNDED</span></li>
+          </ul>
+          <ul class="tags">
+            <li>AI Product</li><li>Design Systems</li><li>Cross-Platform</li><li>Enterprise</li><li>Claude Code</li>
+          </ul>
+          <a class="project-link mono" href="https://www.fieldnotes.cc/work/poly-studio" target="_blank" rel="noopener" data-cursor data-magnetic>READ THE FIELD NOTES&nbsp;↗</a>
+        </div>
+      </article>
+
+      <article class="project project-alt plx">
+        <span class="project-index" aria-hidden="true">02</span>
+        <div class="project-body" data-tilt>
+          <p class="project-meta mono">APPLE · 2013 — 2017 · SR. PRODUCT DESIGNER / DESIGN MANAGER</p>
+          <h3 class="project-title" data-reveal-words>Apple</h3>
+          <p class="project-copy" data-reveal-fade>
+            Apple Music, Apple News, WWDC, the Human Interface Guidelines, and a
+            Siri-in-iMessage patent. The foundations my team built for Music and News
+            still ship to hundreds of millions of people every day.
+          </p>
+          <ul class="project-stats">
+            <li><span class="stat-num" data-count="100" data-suffix="M+">0</span><span class="stat-label mono">MONTHLY USERS REACHED</span></li>
+            <li><span class="stat-num" data-count="2" data-suffix="">0</span><span class="stat-label mono">PATENTS FILED</span></li>
+            <li><span class="stat-num" data-count="1" data-suffix="">0</span><span class="stat-label mono">TIMES SQUARE BILLBOARD</span></li>
+          </ul>
+          <ul class="tags">
+            <li>Apple Music</li><li>Apple News</li><li>WWDC</li><li>HIG</li><li>iMessage</li>
+          </ul>
+          <a class="project-link mono" href="https://www.fieldnotes.cc/work/apple" target="_blank" rel="noopener" data-cursor data-magnetic>READ THE FIELD NOTES&nbsp;↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====== 02 / EXPEDITIONS — LABS ====== -->
+    <section class="labs" id="labs">
+      <div class="labs-pin">
+        <header class="section-head labs-head plx">
+          <p class="section-tag mono" data-reveal-fade>02 — EXPEDITIONS</p>
+          <h2 class="section-title" data-reveal-words>Personal builds</h2>
+          <p class="labs-sub mono">SOLO · NIGHTS &amp; WEEKENDS · PUBLIC CODE WHERE POSSIBLE</p>
+        </header>
+        <div class="labs-track" id="labs-track">
+
+          <article class="lab-card" data-tilt data-cursor-card>
+            <p class="lab-kicker mono">EXPEDITION 01 — VERTICAL</p>
+            <h3 class="lab-title">Piton</h3>
+            <p class="lab-alt mono">↑ 11.2 M · PACIFIC EDGE, SANTA CRUZ</p>
+            <p class="lab-copy">
+              A climbing tracker for Apple Watch that treats failed attempts as
+              first-class data. The lap detector is a transparent state machine over
+              altimeter and motion — tunable per gym — and the AI observes but never
+              coaches. 273/273 tests passing. On TestFlight.
+            </p>
+            <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>watchOS</li><li>CoreMotion</li></ul>
+            <a class="lab-link mono" href="https://www.fieldnotes.cc/work/piton" target="_blank" rel="noopener" data-cursor>FULL WRITE-UP&nbsp;↗</a>
+          </article>
+
+          <article class="lab-card" data-tilt data-cursor-card>
+            <p class="lab-kicker mono">EXPEDITION 02 — COASTAL</p>
+            <h3 class="lab-title">Outlo</h3>
+            <p class="lab-alt mono">→ 0.0 M · MONTEREY BAY TIDELINE</p>
+            <p class="lab-copy">
+              Dark Sky, but for experience. King tides, wildlife, and sky events
+              pre-computed by Claude once per region and pinned to a map — so reads are
+              free and the model never runs per-user. The unit economics are the
+              architecture. Live at outlo.app.
+            </p>
+            <ul class="tags"><li>Next.js</li><li>Supabase</li><li>Mapbox GL</li><li>Claude</li></ul>
+            <a class="lab-link mono" href="https://outlo.app" target="_blank" rel="noopener" data-cursor>OUTLO.APP&nbsp;↗</a>
+          </article>
+
+          <article class="lab-card" data-tilt data-cursor-card>
+            <p class="lab-kicker mono">EXPEDITION 03 — ORBITAL</p>
+            <h3 class="lab-title">Athena</h3>
+            <p class="lab-alt mono">∞ HELSINKI · $4.50/MO SERVER</p>
+            <p class="lab-copy">
+              An AI trading agent for prediction markets — three tiers of intelligence
+              at three cadences, quarter-Kelly sizing, hard-coded risk limits Claude
+              couldn't override. Paper-traded for five weeks, then shelved on purpose.
+              The honest post-mortem is the deliverable.
+            </p>
+            <ul class="tags"><li>Python</li><li>Claude</li><li>Kalshi</li><li>FRED</li></ul>
+            <a class="lab-link mono" href="https://www.fieldnotes.cc/work/project-athena" target="_blank" rel="noopener" data-cursor>POST-MORTEM&nbsp;↗</a>
+          </article>
+
+          <article class="lab-card lab-card-end" data-cursor-card>
+            <p class="lab-kicker mono">FIELD ARCHIVE</p>
+            <h3 class="lab-title lab-title-end">More in the field&nbsp;notes</h3>
+            <p class="lab-copy">Beats 1, WWDC17, the HIG, iAd, Specialized — the full archive lives on the quiet side of the mountain.</p>
+            <a class="lab-link mono" href="https://www.fieldnotes.cc" target="_blank" rel="noopener" data-cursor>FIELDNOTES.CC&nbsp;↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 03 / THE ROUTE — CAREER TOPO ====== -->
+    <section class="route" id="route">
+      <header class="section-head">
+        <p class="section-tag mono" data-reveal-fade>03 — THE ROUTE</p>
+        <h2 class="section-title" data-reveal-words>Fifteen years, one line</h2>
+      </header>
+
+      <div class="route-chart plx" id="route-chart">
+        <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g class="route-grid">
+            <line x1="0" y1="110" x2="1200" y2="110" /><line x1="0" y1="200" x2="1200" y2="200" />
+            <line x1="0" y1="290" x2="1200" y2="290" /><line x1="0" y1="380" x2="1200" y2="380" />
+          </g>
+          <path id="route-path" d="M40,396 C140,392 180,374 250,360 C320,346 350,330 430,308 C510,286 540,250 620,228 C700,206 740,196 820,168 C880,147 930,140 1000,120 C1060,103 1110,92 1160,84" />
+          <g class="route-points">
+            <g class="route-point" transform="translate(40,396)"><circle r="5"/><circle class="halo" r="12"/></g>
+            <g class="route-point" transform="translate(250,360)"><circle r="5"/><circle class="halo" r="12"/></g>
+            <g class="route-point" transform="translate(620,228)"><circle r="5"/><circle class="halo" r="12"/></g>
+            <g class="route-point" transform="translate(820,168)"><circle r="5"/><circle class="halo" r="12"/></g>
+            <g class="route-point" transform="translate(1000,120)"><circle r="5"/><circle class="halo" r="12"/></g>
+            <g class="route-point route-point-now" transform="translate(1160,84)"><circle r="5"/><circle class="halo" r="14"/></g>
+          </g>
+        </svg>
+        <ol class="route-labels">
+          <li class="route-label" style="--x:3.3%; --y:86%"><span class="mono">2011</span><strong>Specialized</strong><em>Global retail experiences</em></li>
+          <li class="route-label" style="--x:20.8%; --y:78.2%"><span class="mono">2012</span><strong>Plantronics</strong><em>Mobile + experimental software</em></li>
+          <li class="route-label" style="--x:51.6%; --y:49.5%"><span class="mono">2013</span><strong>Apple</strong><em>Music, News, WWDC, iMessage</em></li>
+          <li class="route-label" style="--x:68.3%; --y:36.5%"><span class="mono">2017</span><strong>Poly</strong><em>Built the UX org from zero</em></li>
+          <li class="route-label" style="--x:83.3%; --y:26%"><span class="mono">2022</span><strong>HP</strong><em>Director of UX, Industrial Design</em></li>
+          <li class="route-label route-label-now" style="--x:96.6%; --y:18.2%"><span class="mono">NOW</span><strong>Still climbing</strong><em>Santa Cruz Mountains</em></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====== 04 / SIGNALS — PATENTS ====== -->
+    <section class="signals" id="signals">
+      <header class="section-head">
+        <p class="section-tag mono" data-reveal-fade>04 — SIGNALS</p>
+        <h2 class="section-title" data-reveal-words>Patents on record</h2>
+        <p class="signals-sub serif-accent" data-reveal-fade>Three fixed points in the public sky.</p>
+      </header>
+
+      <div class="signal-grid plx">
+        <a class="signal-card" href="https://patents.google.com/patent/US20160360039A1" target="_blank" rel="noopener" data-cursor data-tilt>
+          <svg class="signal-const" viewBox="0 0 120 80" aria-hidden="true">
+            <polyline points="12,62 38,30 66,44 92,14" />
+            <circle cx="12" cy="62" r="2.5"/><circle cx="38" cy="30" r="3.5"/><circle cx="66" cy="44" r="2"/><circle cx="92" cy="14" r="3"/>
+          </svg>
+          <p class="mono signal-num">US 20160360039 · 2016</p>
+          <h3>Virtual assistant aided communication with 3rd-party services</h3>
+          <p class="signal-copy">Siri brokering interactions inside iMessage — without leaving the conversation.</p>
+          <span class="signal-cta mono">VIEW PATENT&nbsp;↗</span>
+        </a>
+        <a class="signal-card" href="https://patents.google.com/patent/US20160335532A1" target="_blank" rel="noopener" data-cursor data-tilt>
+          <svg class="signal-const" viewBox="0 0 120 80" aria-hidden="true">
+            <polyline points="16,18 44,40 60,22 88,52 104,38" />
+            <circle cx="16" cy="18" r="3"/><circle cx="44" cy="40" r="2"/><circle cx="60" cy="22" r="3.5"/><circle cx="88" cy="52" r="2.5"/><circle cx="104" cy="38" r="2"/>
+          </svg>
+          <p class="mono signal-num">US 20160335532 · 2015</p>
+          <h3>Virtual assistant in a communication session</h3>
+          <p class="signal-copy">Peer-to-peer payments inside a messaging thread, mediated by an assistant.</p>
+          <span class="signal-cta mono">VIEW PATENT&nbsp;↗</span>
+        </a>
+        <a class="signal-card" href="https://patents.google.com/patent/US20220051541A1" target="_blank" rel="noopener" data-cursor data-tilt>
+          <svg class="signal-const" viewBox="0 0 120 80" aria-hidden="true">
+            <polyline points="14,50 40,60 58,32 84,40 102,16" />
+            <circle cx="14" cy="50" r="2"/><circle cx="40" cy="60" r="3"/><circle cx="58" cy="32" r="2.5"/><circle cx="84" cy="40" r="2"/><circle cx="102" cy="16" r="3.5"/>
+          </svg>
+          <p class="mono signal-num">US 20220051541A1 · 2020</p>
+          <h3>Preventing unsafe attendee counts at a videoconferencing endpoint</h3>
+          <p class="signal-copy">Camera-based room occupancy that enforces capacity limits automatically.</p>
+          <span class="signal-cta mono">VIEW PATENT&nbsp;↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====== 05 / CONTACT — LOW EARTH ORBIT ====== -->
+    <section class="contact plx" id="contact">
+      <p class="section-tag mono" data-reveal-fade>05 — MAKE CONTACT · LOW EARTH ORBIT</p>
+      <p class="contact-lead serif-accent" data-reveal-words>
+        Working on something at the intersection of hardware, software, and AI?
+      </p>
+      <a class="contact-mail" href="mailto:jschwerdtfeger@mac.com" data-cursor data-magnetic>
+        <span class="line" data-reveal-words>Say hello</span>
+      </a>
+      <ul class="contact-links">
+        <li><a class="mono" href="mailto:jschwerdtfeger@mac.com" data-cursor>EMAIL</a></li>
+        <li><a class="mono" href="https://www.linkedin.com/in/jschwerdtfeger/" target="_blank" rel="noopener" data-cursor>LINKEDIN</a></li>
+        <li><a class="mono" href="https://github.com/jschwerdtfeger" target="_blank" rel="noopener" data-cursor>GITHUB</a></li>
+        <li><a class="mono" href="https://www.instagram.com/liveanalog/" target="_blank" rel="noopener" data-cursor>INSTAGRAM</a></li>
+        <li><a class="mono" href="https://www.fieldnotes.cc" target="_blank" rel="noopener" data-cursor>FIELDNOTES.CC</a></li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p class="mono">37.0405° N, 122.0563° W — SANTA CRUZ MOUNTAINS, CA</p>
+      <p class="mono footer-dim">CRAFTED.CC — BUILT BY HAND, WITH CLAUDE CODE — ALL SYSTEMS NOMINAL</p>
+      <button class="footer-descend mono" id="descend" data-cursor>↓ DESCEND TO GROUND</button>
+    </footer>
+
+  </main>
+
+  <!-- ====== CUSTOM CURSOR ====== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+  </div>
+
+</body>
+</html>
